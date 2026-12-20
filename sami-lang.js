@@ -1,99 +1,92 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>سَنَد - رفيق المعلم الذكي</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Cairo', sans-serif;
-      }
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f1f5f9; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-      }
+/* سامي — زر اللغة الموحّد (ES5). نسخة 1.0 — ٢٠ ديسمبر ٢٠٢٦
+   الاستخدام: <script src="/sami-lang.js" data-langs="ar:العربية:/,en:English:/en/" defer></script>
+   بيبني زر 42×42 بنفس شكل زر «Aa»، فوقه على نفس الحافة، وبيودّي على مسار اللغة. */
+(function () {
+  'use strict';
+  var me = document.currentScript || (function () {
+    var s = document.getElementsByTagName('script');
+    for (var i = s.length - 1; i >= 0; i--) { if (/sami-lang\.js/.test(s[i].src || '')) return s[i]; }
+    return null;
+  })();
+  if (!me || me.getAttribute('data-built') === '1') return;
+  me.setAttribute('data-built', '1');
 
-      /* Print Styles for PDF Export */
-      @media print {
-        @page { 
-          size: landscape; 
-          margin: 1cm; 
-        }
-        body { 
-          background: white; 
-          margin: 0;
-          padding: 0;
-        }
-        body * {
-          visibility: hidden;
-        }
-        #printable-content, #printable-content * {
-          visibility: visible;
-        }
-        #printable-content {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          margin: 0;
-          padding: 0;
-          overflow: visible !important;
-          height: auto !important;
-          display: block !important;
-        }
-        /* Ensure table styling in print */
-        table {
-          width: 100% !important;
-          border-collapse: collapse;
-        }
-        th, td {
-          border: 1px solid #cbd5e1;
-          padding: 8px !important;
-          color: #000 !important;
-        }
-        th {
-          background-color: #f1f5f9 !important;
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-        /* Hide scrollbar helpers in print */
-        ::-webkit-scrollbar {
-          display: none;
-        }
-      }
-    </style>
-
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-    "recharts": "https://esm.sh/recharts@^3.6.0",
-    "xlsx": "https://esm.sh/xlsx@^0.18.5",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  var raw = me.getAttribute('data-langs') || '';
+  var list = [];
+  var parts = raw.split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].split(':');
+    if (p.length >= 3 && p[0]) list.push({ code: p[0].replace(/\s/g, ''), name: p[1], href: p.slice(2).join(':') });
   }
-}
-</script>
-  <script type="module" crossorigin src="/assets/index-DqlpBavZ.js"></script>
-</head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-700">
-    <div id="root"></div>
-  </body>
-</html>
+  if (list.length < 2) return;
+
+  var cur = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
+  var idx = 0;
+  for (var j = 0; j < list.length; j++) { if (list[j].code === cur) { idx = j; break; } }
+  var next = list[(idx + 1) % list.length];
+  var label = cur === 'ar' ? 'EN' : 'ع';
+
+  var host = document.createElement('sami-lang');
+  host.setAttribute('dir', 'ltr');
+  var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
+  var st = document.createElement('style');
+  st.textContent = ':host{all:initial;display:block;position:fixed;inset-block-end:calc(var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom))) + 52px);inset-inline-start:var(--sami-a11y-edge,12px);z-index:2147483000}'
+    + 'button{box-sizing:border-box;width:42px;height:42px;min-width:42px;min-height:42px;display:flex;align-items:center;justify-content:center;'
+    + 'font:900 15px/1 system-ui,Tahoma,sans-serif;letter-spacing:-.3px;cursor:pointer;border-radius:12px;padding:0;'
+    + 'color:var(--si-ink,#141414);background:var(--si-card,#fdf9ee);border:1px solid var(--si-line,rgba(0,0,0,.28));'
+    + 'box-shadow:0 1px 5px rgba(0,0,0,.28)}'
+    + 'button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}';
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'sami-lang-btn';
+  b.textContent = label;
+  b.setAttribute('aria-label', next.name + ' — ' + next.code);
+  b.setAttribute('title', next.name);
+  b.onclick = function () { window.location.href = next.href; };
+  /* توحيد الشكل مع زر «Aa»: ناخد نفس الخلفية والإطار والخط من الزر الفعلي.
+     بنعيد المحاولة ٣٠٠/٩٠٠/١٨٠٠ مللي لأن sami-icons.js بيظبط الزر بعدنا. */
+  function matchA11y() {
+  try {
+    var ah = document.querySelector('sami-a11y');
+    var at = ah && ah.shadowRoot ? ah.shadowRoot.querySelector('button') : null;
+    if (at) {
+      var c = window.getComputedStyle(at);
+      b.style.background = c.backgroundColor;
+      b.style.color = c.color;
+      b.style.border = c.borderTopWidth + ' solid ' + c.borderTopColor;
+      b.style.borderRadius = c.borderRadius;
+      b.style.font = c.font;
+      b.style.boxShadow = c.boxShadow;
+      b.style.width = c.width; b.style.height = c.height;
+      b.style.minWidth = c.width; b.style.minHeight = c.height;
+    }
+  } catch (e) {}
+  }
+  matchA11y();
+  try { setTimeout(matchA11y, 300); setTimeout(matchA11y, 900); setTimeout(matchA11y, 1800); } catch (e) {}
+  root.appendChild(st);
+  root.appendChild(b);
+  (document.body || document.documentElement).appendChild(host);
+  /* ٢٠ ديسمبر: ممنوع يغطي زر Aa — بنقيس مكانه الفعلي ونقف فوقه بمسافة ١٠px.
+     ولما لوحة Aa تتفتح (الـhost بيطول) بنسيب الزرار مكانه بدل ما يطير لفوق. */
+  var lastBottom = 0;
+  function stackAbove(){
+    try{
+      var a = document.querySelector('sami-a11y');
+      if(!a) return;
+      var r = a.getBoundingClientRect();
+      if(!r || !r.height) return;
+      if(r.height > 70){ /* اللوحة مفتوحة */
+        if(lastBottom) host.style.setProperty('inset-block-end', lastBottom + 'px', 'important');
+        return;
+      }
+      lastBottom = Math.round((window.innerHeight || document.documentElement.clientHeight) - r.top) + 10;
+      host.style.setProperty('inset-block-end', lastBottom + 'px', 'important');
+    }catch(e){}
+  }
+  stackAbove();
+  try{ window.addEventListener('resize', stackAbove); }catch(e){}
+  setTimeout(stackAbove, 500); setTimeout(stackAbove, 1200); setTimeout(stackAbove, 2500);
+
+  window.__samiLang = { current: cur, next: next.code, href: next.href, label: label };
+})();
