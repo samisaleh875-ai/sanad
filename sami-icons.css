@@ -61,6 +61,3 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
     object-fit:cover;border:1px solid rgba(255,255,255,.30);background:#0b1a2a}
 .sami-headbar.inline .si-theme-btn .si-site-ico{width:34px;height:34px;border-radius:10px;border-color:transparent}
 .si-theme-btn{overflow:visible}
-
-.si-theme-btn .si-site-logo-icon{display:block;width:34px;height:34px;min-width:34px;border-radius:10px;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:66.666% 33.333%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.28)}
-.si-bar{display:none!important}
