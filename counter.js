@@ -16,16 +16,19 @@
   var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var VURL = BASE + '?site=' + SITE;
   var DURL = BASE + '?site=' + SITE + '-dl';
-  var DEF = { v: 93, t: 0, dl: 5 };          /* النسخة الستاتيك — تتحدث مع كل نشر */
+  var DEF = { v: null, t: null, dl: null };  /* مفيش أرقام احتياطية: الشريط مايظهرش غير لما يوصل رقم حقيقي */
   var LS = 'sc_counts_v1';
   var KEY = 'sc_internal';
 
   function day() {
-    try { return new Date(Date.now() + 7200000).toISOString().slice(0, 10); } catch (e) { return ''; }
+    try { return new Date().toLocaleDateString('en-CA'); } catch (e) { return ''; }
   }
   function num(n) {
     var v = Number(n || 0) || 0;
-    try { return v.toLocaleString('en-US'); } catch (e) { return String(v); }
+    var s;
+    try { s = v.toLocaleString('en-US'); } catch (e) { s = String(v); }
+    try { if (lang() !== 'en') s = s.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); } catch (e2) {}
+    return s;
   }
   function lang() {
     var l = '';
@@ -65,6 +68,7 @@
     if (!foot) return null;
     host = document.createElement('p');
     host.className = 'small muted sami-counts';
+    host.style.display = 'none';
     host.setAttribute('dir', 'rtl');
     var st = document.createElement('style');
     st.textContent = '.sami-counts{font-size:14.5px;line-height:2;margin:10px 0 4px;opacity:1;letter-spacing:0}'
@@ -85,9 +89,8 @@
     var el = box();
     if (!el) return;
     var L = T[lang()];
-    var v = (d && typeof d.v === 'number') ? d.v : DEF.v;
-    var t = (d && typeof d.t === 'number') ? d.t : DEF.t;
-    var dl = (d && typeof d.dl === 'number') ? d.dl : DEF.dl;
+    var v = (d && typeof d.v === 'number') ? d.v : state.v; var t = (d && typeof d.t === 'number') ? d.t : state.t; var dl = (d && typeof d.dl === 'number') ? d.dl : state.dl; if (typeof v !== 'number' || typeof t !== 'number') { el.style.display = 'none'; return; }
+    el.style.display = '';
     el.innerHTML = '';
     function part(label, val, first) {
       if (!first) {
@@ -100,13 +103,13 @@
     }
     part(L.v, v, true);
     part(L.t, t, false);
-    part(L.dl, dl, false);
+    if (typeof dl === 'number') part(L.dl, dl, false);
     el.setAttribute('dir', lang() === 'en' ? 'ltr' : 'rtl');
   }
 
   var state = { v: DEF.v, t: DEF.t, dl: DEF.dl };
 
-  var TTL = 3600000; /* الرقم يتجدد كل ساعة على الأكثر */
+  var TTL = 600000; /* الرقم يتجدد كل ١٠ دقايق */
   function cacheGet() {
     try {
       var raw = localStorage.getItem(LS);
@@ -139,7 +142,7 @@
 
   var TRY = 'sc_try_v1';
   function recentTry() {
-    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < 600000; } catch (e) { return false; }
+    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < 300000; } catch (e) { return false; }
   }
   function markTry() { try { localStorage.setItem(TRY, String(Date.now())); } catch (e) {} }
 
@@ -212,3 +215,5 @@
       .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   } catch (e) {}
 })();
+
+try{setInterval(function(){try{localStorage.removeItem(LS)}catch(e){}run();},600000);}catch(e){}

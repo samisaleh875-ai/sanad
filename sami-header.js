@@ -18,11 +18,15 @@
   var CSS = ''
     + '.sami-headbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:2147482500;'
     + 'display:flex;flex-direction:row;gap:8px;align-items:center;direction:ltr}'
+    + '.sami-headbar .sami-hb-a11y{font-weight:800;font-size:15px;line-height:1;letter-spacing:0;font-family:inherit}'
     + '.sami-headbar a,.sami-headbar button{width:46px;height:46px;min-width:46px;display:flex;align-items:center;'
     + 'justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(12,20,30,.82);'
     + 'color:#fff;cursor:pointer;padding:0;box-shadow:0 3px 12px rgba(0,0,0,.28);backdrop-filter:blur(6px);'
     + '-webkit-backdrop-filter:blur(6px);text-decoration:none;line-height:0}'
     + '.sami-headbar a:active,.sami-headbar button:active{transform:scale(.96)}'
+    + '.sami-headbar.inline{position:static!important;top:auto!important;left:auto!important;inset:auto!important;display:inline-flex;flex-direction:row;gap:6px;align-items:center;direction:ltr;margin:0 6px;vertical-align:middle;z-index:auto}'
+    + '.sami-headbar.inline a,.sami-headbar.inline button{width:36px;height:36px;min-width:36px;border-radius:50%;border:0;background:transparent;color:inherit;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}'
+    + '.sami-headbar.inline a:active,.sami-headbar.inline button:active{transform:scale(.94)}'
     + '.sami-headbar svg{width:26px;height:26px;display:block}'
     + '.sami-headbar .sami-headbar-apk{background:#16a34a;border-color:rgba(255,255,255,.4)}'
     + '.sami-langmenu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:8px;z-index:2147482600;'
@@ -105,14 +109,69 @@
       if (pp[0]) bar.style.left = pp[0].trim() + 'px';
       if (pp[1]) bar.style.top = 'calc(env(safe-area-inset-top,0px) + ' + pp[1].trim() + 'px)';
     }
+    /* أداة الوصول: زر واضح في الهيدر، ومفيش زر عايم فوق المحتوى */
+    function a11yToggle() {
+      var h = document.querySelector('sami-a11y');
+      var t = h && h.shadowRoot && h.shadowRoot.getElementById('toggle');
+      return t || null;
+    }
+    function dockA11y() {
+      var n = 0;
+      (function tick() {
+        var t = a11yToggle();
+        if (t) { try { t.style.setProperty('display', 'none', 'important'); } catch (e) {} return; }
+        if (n++ < 25) setTimeout(tick, 150);
+      })();
+    }
+    function openA11y() {
+      var t = a11yToggle();
+      if (t) { t.click(); return; }
+      setTimeout(openA11y, 200);
+    }
     bar.setAttribute('role', 'group');
     var apkHtml = APK
       ? '<a class="sami-headbar-apk" href="' + APK + '" download rel="noopener" aria-label="' + T[0] + '" title="' + T[0] + '">' + APK_ICON + '</a>'
       : '';
     var GLOBE = !(me && me.getAttribute('data-globe') === '0');
-    bar.innerHTML = apkHtml +
-      (GLOBE ? '<button type="button" class="sami-headbar-lang" aria-label="' + T[1] + '" title="' + T[1] + '">' + GLOBE_ICON + '</button>' : '');
-    (document.body || document.documentElement).appendChild(bar);
+    /* صف أيقونات الهيدر الحقيقي: بنحط الأزرار جوّه الهيدر، مفيش شريط عايم فوق المحتوى */
+    var hdr = document.querySelector('header');
+    var siteHasApk = !!(hdr && hdr.querySelector('[data-install],a[download][href*=".apk"],a[href*=".apk"]'));
+    var siteHasLang = !!(hdr && hdr.querySelector('[data-lang-btn],[data-lang],[aria-label*="لغ"]'));
+    /* لو الموقع بيخفي أزراره بـdata-hide، لازم إحنا نعرضها دايمًا */
+    var forceOwn = !!HIDE;
+    var showApk = !!APK && (!siteHasApk || forceOwn);
+    var showLang = GLOBE && (!siteHasLang || forceOwn);
+    var apkOnly = showApk
+      ? '<a class="sami-headbar-apk" href="' + APK + '" download rel="noopener" aria-label="' + T[0] + '" title="' + T[0] + '">' + APK_ICON + '</a>'
+      : '';
+    var A11Y_BTN = '<button type="button" class="sami-hb-a11y" aria-label="حجم الخط والتباين" title="حجم الخط والتباين">أ+</button>';
+    bar.innerHTML = (showLang ? '<button type="button" class="sami-headbar-lang" aria-label="' + T[1] + '" title="' + T[1] + '">' + GLOBE_ICON + '</button>' : '') + apkOnly + A11Y_BTN;
+    var host = null, anchor = null;
+    if (hdr) {
+      /* نفس صف الهيدر: أول حاوية داخلية فيه، ونحط الأزرار في آخرها */
+      host = hdr.querySelector('.header-in,.top-in,.bar,.row,.hdr .row') || hdr.firstElementChild || hdr;
+      anchor = null;
+    }
+    if (host && (bar.innerHTML || true)) {
+      bar.className = 'sami-headbar inline';
+      host.appendChild(bar);
+      var ab = bar.querySelector('.sami-hb-a11y');
+      if (ab) ab.addEventListener('click', openA11y);
+      dockA11y();
+      var settle = function () {
+        var h = document.querySelector('header');
+        if (!h) return;
+        var host2 = h.querySelector('.header-in,.top-in,.bar,.row,div[class*="max-w-"]') || h.firstElementChild || h;
+        if (bar.parentElement !== host2) host2.appendChild(bar);
+        try { dockA11y(); } catch (e) {}
+      };
+      setTimeout(settle, 200); setTimeout(settle, 900); setTimeout(settle, 2000);
+      window.addEventListener('load', settle);
+      try { new MutationObserver(function () { settle(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+    } else {
+      bar.innerHTML = apkHtml + (GLOBE ? '<button type="button" class="sami-headbar-lang" aria-label="' + T[1] + '" title="' + T[1] + '">' + GLOBE_ICON + '</button>' : '');
+      (document.body || document.documentElement).appendChild(bar);
+    }
 
     var menu = document.createElement('div');
     menu.className = 'sami-langmenu';
@@ -173,30 +232,6 @@
       if (!menu.contains(ev.target) && !bar.contains(ev.target)) menu.classList.remove('on');
     });
 
-    try {
-      var inp = document.querySelector('input[type="search"],input[placeholder]');
-      if (inp) {
-        var holder = inp.closest('form') || inp.parentElement;
-        for (var hi = 0; holder && hi < 3; hi++) {
-          var hr = holder.getBoundingClientRect();
-          if (hr.top < 90 && hr.width > 60) {
-            var curM = parseFloat(getComputedStyle(holder).marginLeft) || 0;
-            if (curM < 100) holder.style.marginLeft = '120px';
-            break;
-          }
-          holder = holder.parentElement;
-        }
-      }
-    } catch (e) {}
-    try {
-      var hdr = document.querySelector('header');
-      if (hdr) {
-        var inner = (hdr.firstElementChild && hdr.firstElementChild.children.length > 1) ? hdr.firstElementChild : hdr;
-        var cur = parseFloat(getComputedStyle(inner).paddingLeft) || 0;
-        var need = a11y ? 168 : 112;
-        if (cur < need - 4) inner.style.paddingLeft = need + 'px';
-      }
-    } catch (e) {}
 
     var apk = bar.querySelector('.sami-headbar-apk');
     if (apk) apk.addEventListener('click', function () {
@@ -216,4 +251,27 @@
   try {
     new MutationObserver(function () { rehide(); }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
+})();
+/* sami-hb-inflow: الأزرار العايمة تدخل في التخطيط تحت الهيدر */
+
+(function(){
+  try{
+    var st=document.createElement('style'); st.id='sami-hb-inflow-css';
+    st.textContent='.sami-headbar{position:static!important;top:auto!important;left:auto!important;'
+      +'margin:8px 10px 4px!important;justify-content:flex-start!important;flex-wrap:wrap!important}'
+      +'.sami-headbar+.sami-langmenu{position:static!important;margin:0 10px 8px!important;max-width:none!important}';
+    (document.head||document.documentElement).appendChild(st);
+    function place(){
+      var bar=document.querySelector('.sami-headbar');
+      if(!bar||bar.dataset.inflow==='1') return;
+      var hdr=document.querySelector('header,.top,.site-header,.hdr,.headbar');
+      if(!hdr) return;
+      hdr.insertAdjacentElement('afterend', bar);
+      bar.dataset.inflow='1';
+      var lm=document.querySelector('.sami-langmenu');
+      if(lm){ bar.insertAdjacentElement('afterend', lm); }
+    }
+    place(); setTimeout(place,500); setTimeout(place,1500); setTimeout(place,3500);
+    window.addEventListener('load',place);
+  }catch(e){}
 })();
