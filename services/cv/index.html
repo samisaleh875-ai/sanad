@@ -1,99 +1,70 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>سَنَد - رفيق المعلم الذكي</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Cairo', sans-serif;
-      }
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f1f5f9; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-      }
-
-      /* Print Styles for PDF Export */
-      @media print {
-        @page { 
-          size: landscape; 
-          margin: 1cm; 
-        }
-        body { 
-          background: white; 
-          margin: 0;
-          padding: 0;
-        }
-        body * {
-          visibility: hidden;
-        }
-        #printable-content, #printable-content * {
-          visibility: visible;
-        }
-        #printable-content {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          margin: 0;
-          padding: 0;
-          overflow: visible !important;
-          height: auto !important;
-          display: block !important;
-        }
-        /* Ensure table styling in print */
-        table {
-          width: 100% !important;
-          border-collapse: collapse;
-        }
-        th, td {
-          border: 1px solid #cbd5e1;
-          padding: 8px !important;
-          color: #000 !important;
-        }
-        th {
-          background-color: #f1f5f9 !important;
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-        /* Hide scrollbar helpers in print */
-        ::-webkit-scrollbar {
-          display: none;
-        }
-      }
-    </style>
-
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-    "recharts": "https://esm.sh/recharts@^3.6.0",
-    "xlsx": "https://esm.sh/xlsx@^0.18.5",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
-  }
-}
-</script>
-  <script type="module" crossorigin src="/assets/index-DqlpBavZ.js"></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيرة ذاتية احترافية CV — تسليم ٢٤ ساعة | سند</title>
+<meta name="description" content="كتابة وترتيب سيرة ذاتية احترافية بملف PDF وWord، تسليم خلال ٢٤ ساعة، بمراجعة واحدة مجانية. اطلب من سند.">
+<link rel="canonical" href="https://sanad-c19.pages.dev/services/cv/">
+<meta property="og:title" content="سيرة ذاتية احترافية CV — تسليم ٢٤ ساعة | سند">
+<meta property="og:description" content="كتابة وترتيب سيرة ذاتية احترافية بملف PDF وWord، تسليم خلال ٢٤ ساعة، بمراجعة واحدة مجانية. اطلب من سند.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0A0714;--card:#17102A;--line:rgba(212,175,106,.25);--gold:#D4AF6A;--gold2:#F6DE9A;--txt:#F8F6FF;--mut:#A79FBE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.95;direction:rtl}
+a{color:var(--gold2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;color:var(--gold);text-decoration:none}
+.nav a{margin-inline-start:16px;text-decoration:none;font-size:16px}
+h1{font-size:30px;line-height:1.5;margin:26px 0 10px}
+.lead{font-size:19px;color:#E6E1F5;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.price{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.price b{font-size:26px;color:var(--gold2)}
+.price span{color:var(--mut);font-size:16px}
+h2{font-size:23px;margin:26px 0 8px;color:var(--gold2)}
+ul{padding-inline-start:22px;margin:8px 0}
+li{margin:6px 0}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;font-weight:800;font-size:20px;padding:15px 30px;border-radius:14px;text-decoration:none;margin:10px 0}
+.faq q{display:block;font-weight:700;margin-top:14px}
+.faq p{margin:4px 0 0;color:#DCD7EC}
+footer{margin:40px 0 30px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:15px}
+.small{font-size:15px;color:var(--mut)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"سيرة ذاتية احترافية CV","description":"كتابة وترتيب سيرة ذاتية احترافية بملف PDF وWord، تسليم خلال ٢٤ ساعة، بمراجعة واحدة مجانية. اطلب من سند.","serviceType":"سيرة ذاتية احترافية CV","provider":{"@type":"ProfessionalService","name":"سند","url":"https://sanad-c19.pages.dev/","email":"samisaleh875@gmail.com","areaServed":"Worldwide"},"areaServed":"Worldwide","offers":{"@type":"Offer","price":100,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://sanad-c19.pages.dev/services/cv/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الدفع ازاي؟","acceptedAnswer":{"@type":"Answer","text":"داخل مصر: فودافون كاش. بعد تأكيد الطلب بالإيميل، هتاخد التعليمات، تحول المبلغ، وتبعت سكرين شوت مع اسم الخدمة ورقم الطلب على samisaleh875@gmail.com. خارج مصر: الدفع الدولي بالتواصل على الإيميل."}},{"@type":"Question","name":"أنا خارج مصر، أقدر أطلب؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. راسلنا على الإيميل قبل الدفع وهنرتب معاك طريقة الدفع الدولي المتاحة."}},{"@type":"Question","name":"التسليم امتى؟","acceptedAnswer":{"@type":"Answer","text":"لكل خدمة مدة مكتوبة في بطاقتها — من 12 ساعة حتى 3 أيام حسب الخدمة. هنبلغك أول ما شغلك يجهز على الإيميل."}},{"@type":"Question","name":"هل فيه تعديلات؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، مع كل طلب تعديل مجاني واحد ضمن نفس الخدمة المطلوبة، وهنشتغل معاك لحد ما النتيجة تكون مرضية."}},{"@type":"Question","name":"هل بياناتي سرية؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. بياناتك لا تشارك مع أي طرف ثالث، وتُستخدم فقط لتنفيذ طلبك والتواصل معك بخصوصه."}},{"@type":"Question","name":"إيه اللغات المتاحة؟","acceptedAnswer":{"@type":"Answer","text":"نشتغل بالعربي والإنجليزي، والترجمة متاحة بين العربي والإنجليزي مع مراجعة لغوية قبل التسليم."}},{"@type":"Question","name":"هل فيه استرداد؟","acceptedAnswer":{"@type":"Answer","text":"إذا لم نكن قد بدأنا العمل بعد، يمكننا مراجعة الطلب معًا. بعد بداية التنفيذ، بنشتغل معاك على التعديلات لحد ما النتيجة تكون مرضية."}},{"@type":"Question","name":"هل يمكنني طلب خدمة غير موجودة في القائمة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، اختار خدمة مخصصة VIP واكتب التفاصيل، وهنراجعها معاك ونحدد السعر بالاتفاق قبل ما نبدأ."}}]}</script>
+<link rel="stylesheet" href="/sami-themes.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('sami.a11y.v2')||'{}');var p=s.palette;if(p)document.documentElement.setAttribute('data-jqt',p);}catch(e){}})();</script>
 </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-700">
-    <div id="root"></div>
-  </body>
+<body>
+<header><div class="wrap"><a class="brand" href="https://sanad-c19.pages.dev/">سند</a><nav class="nav"><a href="https://sanad-c19.pages.dev/#services">كل الخدمات</a><a href="https://sanad-c19.pages.dev/#faq">الأسئلة الشائعة</a></nav></div></header>
+<main class="wrap">
+<h1>سيرة ذاتية احترافية CV</h1>
+<p class="lead">سيرة ذاتية مرتبة وواضحة تعرض خبرتك ومهاراتك بشكل احترافي — بتستلمها ملف PDF وملف Word تقدر تعدّل فيهم بنفسك.</p>
+<div class="card"><div class="price">
+<div><b>١٠٠ ج.م</b><br><span>السعر شامل التنفيذ والتسليم</span></div>
+<div><b>٢٤ ساعة</b><br><span>مدة التسليم بعد تأكيد الطلب</span></div>
+<div><b>مراجعة مجانية</b><br><span>واحدة على نفس الخدمة</span></div>
+</div></div>
+<h2>إيه اللي هتستلمه</h2>
+<ul><li>ملف PDF جاهز للإرسال + ملف Word تقدر تعدّل فيه.</li><li>ترتيب واضح للأقسام: الخبرة، المهارات، التعليم.</li><li>مراجعة واحدة مجانية على نفس الخدمة (زي ما هو مكتوب في سياسة سند).</li></ul>
+<h2>الخدمة دي لمين</h2>
+<ul><li>حد بيدوّر على شغل ولسه بيكتب سيرته الأولى.</li><li>حد خبرته موجودة بس سيرته مش مرتبة أو طويلة زيادة.</li><li>حد محتاج نسخة نظيفة يبعت بها على وظايف بسرعة.</li></ul>
+<h2>إزاي تطلب</h2>
+<ul>
+<li>تختار الخدمة من صفحة سند وتكتب تفاصيلك في نموذج الطلب.</li>
+<li>يوصلك تأكيد الطلب على الإيميل مع تعليمات الدفع (فودافون كاش داخل مصر، وترتيب دفع دولي خارجها).</li>
+<li>بعد تأكيد التحويل بيبدأ الشغل، وتستلم على الإيميل خلال المدة المكتوبة فوق.</li>
+</ul>
+<p><a class="cta" href="https://sanad-c19.pages.dev/#order">اطلب الخدمة دلوقتي</a></p>
+<p class="small">لو محتاج حاجة مش موجودة، فيه «خدمة مخصصة VIP» في صفحة سند — تكتب تفاصيلك والسعر بالاتفاق قبل البدء.</p>
+<h2>أسئلة شائعة</h2>
+<div class="faq"><q>الدفع ازاي؟</q><p>داخل مصر: فودافون كاش. بعد تأكيد الطلب بالإيميل، هتاخد التعليمات، تحول المبلغ، وتبعت سكرين شوت مع اسم الخدمة ورقم الطلب على samisaleh875@gmail.com. خارج مصر: الدفع الدولي بالتواصل على الإيميل.</p><q>أنا خارج مصر، أقدر أطلب؟</q><p>أيوه. راسلنا على الإيميل قبل الدفع وهنرتب معاك طريقة الدفع الدولي المتاحة.</p><q>التسليم امتى؟</q><p>لكل خدمة مدة مكتوبة في بطاقتها — من 12 ساعة حتى 3 أيام حسب الخدمة. هنبلغك أول ما شغلك يجهز على الإيميل.</p><q>هل فيه تعديلات؟</q><p>أيوه، مع كل طلب تعديل مجاني واحد ضمن نفس الخدمة المطلوبة، وهنشتغل معاك لحد ما النتيجة تكون مرضية.</p><q>هل بياناتي سرية؟</q><p>أيوه. بياناتك لا تشارك مع أي طرف ثالث، وتُستخدم فقط لتنفيذ طلبك والتواصل معك بخصوصه.</p><q>إيه اللغات المتاحة؟</q><p>نشتغل بالعربي والإنجليزي، والترجمة متاحة بين العربي والإنجليزي مع مراجعة لغوية قبل التسليم.</p><q>هل فيه استرداد؟</q><p>إذا لم نكن قد بدأنا العمل بعد، يمكننا مراجعة الطلب معًا. بعد بداية التنفيذ، بنشتغل معاك على التعديلات لحد ما النتيجة تكون مرضية.</p><q>هل يمكنني طلب خدمة غير موجودة في القائمة؟</q><p>أيوه، اختار خدمة مخصصة VIP واكتب التفاصيل، وهنراجعها معاك ونحدد السعر بالاتفاق قبل ما نبدأ.</p></div>
+<footer><div>سند — خدمات رقمية أصلية · <a href="https://sanad-c19.pages.dev/">كل الخدمات</a> · <a href="https://sanad-c19.pages.dev/#faq">الأسئلة الشائعة</a></div><div class="small">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div></footer>
+</main>
+<script src="/sami-actions.js" defer></script>
+</body>
 </html>

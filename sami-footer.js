@@ -118,11 +118,9 @@
         var nav = document.createElement('div');
         nav.className = 'sami-nav';
         nav.setAttribute('dir', 'ltr');
+        /* قرار main (٢٠ ديسمبر): «أعلى الصفحة» بس. المتصفح فيه رجوع/تقدم، والتمرير بالإصبع أسرع */
         var defs = [
-          ['↑', 'أعلى الصفحة', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }],
-          ['↓', 'أسفل الصفحة', function () { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }],
-          ['→', 'رجوع', function () { history.back(); }],
-          ['←', 'تقدم', function () { history.forward(); }]
+          ['↑', 'أعلى الصفحة', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }]
         ];
         defs.forEach(function (d) {
           var b = document.createElement('button');
