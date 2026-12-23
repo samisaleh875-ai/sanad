@@ -321,6 +321,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   </div>
 
   <nav class="stdhdr-left" aria-label="أدوات الموقع">
+    <a class="stdhdr-btn" href="https://t.me/SanadStore_EG2026" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M9.04 15.51l-.38 5.36c.54 0 .78-.23 1.06-.51l2.55-2.44 5.29 3.87c.97.54 1.66.26 1.92-.9l3.48-16.29c.31-1.44-.52-2-1.47-1.65L1.9 9.98c-1.4.55-1.38 1.33-.24 1.68l4.83 1.51L17.7 5.6c.53-.35 1.01-.16.61.19l-9.27 8.72z"/></svg></a>
     <button class="stdhdr-btn" id="stdIndex" type="button" aria-label="فهرس" title="فهرس">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     </button>
@@ -844,7 +845,7 @@ function footer(){
    '<a href="/terms/">'+esc(L({ar:'الشروط والأحكام',en:'Terms'}))+'</a><i style="color:#57506B">•</i>'+
    '<a href="'+TG+'" target="_blank" rel="noopener noreferrer">'+TGICON+esc(L({ar:'قناة سند على تليجرام',en:'Sanad on Telegram'}))+'</a><i style="color:#57506B">•</i>'+
    '<a href="mailto:'+EMAIL+'">'+esc(L({ar:'تواصل معنا',en:'Contact us'}))+'</a></div>'+
-   '</div><div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev/">روابطي</a></div></footer>';
+   '</div> · <a href="https://t.me/SanadStore_EG2026" target="_blank" rel="noopener noreferrer">تليجرام</a><div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev/">روابطي</a></div></footer>';
 }
 function dashHtml(){
   var all=loadOrders(), q=st.dashQ.trim().toLowerCase();
@@ -878,7 +879,7 @@ function render(){
   var inst=document.getElementById('instLbl'); if(inst)inst.textContent=L({ar:'ثبّت التطبيق',en:'Install app'});
   stats();
 }
-var counter=(function(){
+var counter=(function(){ return {summary:function(){return '';},load:function(){},draw:function(){}};
   var BASE='https://sami-counters.samisaleh875.workers.dev', SITE='sanad';
   var ua=navigator.userAgent||'';
   var bot=!ua||ua.length<20||navigator.webdriver||/bot|crawl|spider|slurp|headless|phantom|puppet|playwright|selenium|curl|wget|python|go-http|okhttp|libwww|monitor|uptime|pingdom|lighthouse|gtmetrix|preview|facebookexternalhit|facebookexternalua|meta-externalagent|facebot|metaai|meta-ai|telegram|whatsapp|scrapy|axios|node-fetch|undici|httpclient|cf-worker/i.test(ua);
@@ -998,9 +999,9 @@ var DLN=0;
 function paintDl(){var a=document.getElementById('sanadDlCount');if(a)a.textContent=DLN;var m=document.getElementById('sanadDlMeta');if(m&&!DLN)m.style.display='';}
 function stats(){
   try{
-    if(!document.getElementById('samiStatsClient')){var s=document.createElement('script');s.id='samiStatsClient';s.async=true;s.src='https://sami-stats.samisaleh875.workers.dev/c.js?site=sanad';(document.head||document.documentElement).appendChild(s);}
+    
   }catch(e){}
-  function pull(){fetch('https://sami-stats.samisaleh875.workers.dev/n?site=sanad',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;window.__sanadStats=d;DLN=Number(d.dl||0)||0;DLN=Math.floor(DLN);paintDl();}).catch(function(){});}
+  function pull(){}
   pull();
   var b=document.getElementById('sanadDlIcon');
   if(b&&!b.getAttribute('data-wired')){b.setAttribute('data-wired','1');b.addEventListener('click',function(){setTimeout(pull,1800);setTimeout(pull,5000);});}
@@ -1011,7 +1012,7 @@ stats();
 </script>
 <script src="/assets/site-tools.js" defer></script>
 <script src="/sami-footer.js" data-site="sanad" data-apk="/d/8ca7afa20547/app.apk" defer></script>
-<style id="sami-xfix">.cats{max-width:100%;min-width:0}html,body{overflow-x:hidden}/* ٢٠ ديسمبر: زر Aa كان جوّه host ارتفاعه ٧٠٨px فبيبان عايم في الفراغ */sami-a11y{position:fixed!important;inset-block-end:12px!important;inset-block-start:auto!important;inset-inline-end:12px!important;inset-inline-start:auto!important;block-size:44px!important;height:44px!important;min-block-size:0!important;min-height:0!important;overflow:visible!important}</style><script src="/counter.js?v=2" defer></script>
+<style id="sami-xfix">.cats{max-width:100%;min-width:0}html,body{overflow-x:hidden}/* ٢٠ ديسمبر: زر Aa كان جوّه host ارتفاعه ٧٠٨px فبيبان عايم في الفراغ */sami-a11y{position:fixed!important;inset-block-end:12px!important;inset-block-start:auto!important;inset-inline-end:12px!important;inset-inline-start:auto!important;block-size:44px!important;height:44px!important;min-block-size:0!important;min-height:0!important;overflow:visible!important}</style>
 <script src="/sami-icons.js?v=6" defer></script>
 
 <style id="sanad-store-contrast">
