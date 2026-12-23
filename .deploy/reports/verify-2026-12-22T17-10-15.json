@@ -1,0 +1,73 @@
+{
+  "verify": "post-deploy",
+  "version": 1,
+  "project": "sanad",
+  "base": "https://sanad-c19.pages.dev",
+  "ran_at": "2026-12-22T17:10:45Z",
+  "widths": [
+    360,
+    1440
+  ],
+  "pages": [
+    {
+      "page": "/",
+      "width": 360,
+      "url": "https://sanad-c19.pages.dev/",
+      "status": 200,
+      "title": "متجر سند — خدمات رقمية أصلية",
+      "overflow": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 0
+    },
+    {
+      "page": "/",
+      "width": 1440,
+      "url": "https://sanad-c19.pages.dev/",
+      "status": 200,
+      "title": "متجر سند — خدمات رقمية أصلية",
+      "overflow": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 0
+    }
+  ],
+  "api": [],
+  "icons": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 16164,
+      "ok": true
+    },
+    {
+      "path": "/brand/sanad-v1/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 4009,
+      "ok": true
+    },
+    {
+      "path": "/brand/sanad-v1/apple-touch-icon.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 60159,
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "requests": 5,
+  "finished_at": "2026-12-22T17:10:51Z",
+  "result": "PASS",
+  "summary": {
+    "pages_checked": 2,
+    "api_checked": 0,
+    "icons_checked": 3,
+    "failures": 0,
+    "requests": 5
+  }
+}

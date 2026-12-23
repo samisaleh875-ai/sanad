@@ -1,0 +1,90 @@
+{
+  "verify": "post-deploy",
+  "version": 1,
+  "project": "sanad",
+  "base": "https://sanad-c19.pages.dev",
+  "ran_at": "2026-12-22T17:06:46Z",
+  "widths": [
+    360,
+    1440
+  ],
+  "pages": [
+    {
+      "page": "/",
+      "width": 360,
+      "url": "https://sanad-c19.pages.dev/",
+      "status": 200,
+      "title": "متجر سند — خدمات رقمية أصلية",
+      "overflow": 0,
+      "consoleErrors": 4,
+      "pageErrors": 0,
+      "failedRequests": 3,
+      "badResponses": 0
+    },
+    {
+      "page": "/",
+      "width": 1440,
+      "url": "https://sanad-c19.pages.dev/",
+      "status": 200,
+      "title": "متجر سند — خدمات رقمية أصلية",
+      "overflow": 0,
+      "consoleErrors": 4,
+      "pageErrors": 0,
+      "failedRequests": 3,
+      "badResponses": 0
+    }
+  ],
+  "api": [],
+  "icons": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 16164,
+      "ok": true
+    },
+    {
+      "path": "/brand/sanad-v1/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 4009,
+      "ok": true
+    },
+    {
+      "path": "/brand/sanad-v1/apple-touch-icon.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 60159,
+      "ok": true
+    }
+  ],
+  "failures": [
+    {
+      "kind": "console",
+      "msg": "/ @360: 4 خطأ كونسول — Access to fetch at 'https://sami-stats.samisaleh875.workers.dev/n?site=sanad' from origin 'https://sanad-c19.pages.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | Failed to load resource: net::ERR_FAILED | Access to fetch at 'https://sami-stats.samisaleh875.workers.dev/n?site=sanad' from origin 'https://sanad-c19.pages.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "kind": "asset-404",
+      "msg": "/ @360: 3 أصل فشل — https://sami-stats.samisaleh875.workers.dev/n?site=sanad :: net::ERR_FAILED | https://sami-stats.samisaleh875.workers.dev/c.js?site=sanad :: net::ERR_BLOCKED_BY_ORB | https://sami-stats.samisaleh875.workers.dev/n?site=sanad :: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "msg": "/ @1440: 4 خطأ كونسول — Access to fetch at 'https://sami-stats.samisaleh875.workers.dev/n?site=sanad' from origin 'https://sanad-c19.pages.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | Failed to load resource: net::ERR_FAILED | Access to fetch at 'https://sami-stats.samisaleh875.workers.dev/n?site=sanad' from origin 'https://sanad-c19.pages.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "kind": "asset-404",
+      "msg": "/ @1440: 3 أصل فشل — https://sami-stats.samisaleh875.workers.dev/n?site=sanad :: net::ERR_FAILED | https://sami-stats.samisaleh875.workers.dev/n?site=sanad :: net::ERR_FAILED | https://sami-stats.samisaleh875.workers.dev/c.js?site=sanad :: net::ERR_BLOCKED_BY_ORB"
+    }
+  ],
+  "warnings": [],
+  "requests": 5,
+  "finished_at": "2026-12-22T17:06:51Z",
+  "result": "FAIL",
+  "summary": {
+    "pages_checked": 2,
+    "api_checked": 0,
+    "icons_checked": 3,
+    "failures": 4,
+    "requests": 5
+  }
+}

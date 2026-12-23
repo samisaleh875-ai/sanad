@@ -1,0 +1,61 @@
+{
+  "gate": "deploy-gate",
+  "version": 1,
+  "project": "sanad",
+  "ran_at": "2026-12-22T17:10:15Z",
+  "root": "/workspace/fix/sanad",
+  "checks": [
+    {
+      "check": "core-files",
+      "result": "PASS",
+      "detail": "كل الملفات الأساسية موجودة (2)"
+    },
+    {
+      "check": "approved-completeness",
+      "result": "PASS",
+      "detail": "الشجرة مطابقة للمعتمدة في الوجود (87 ملف)"
+    },
+    {
+      "check": "js-syntax",
+      "result": "PASS",
+      "detail": "صفر أخطاء صياغة (17 ملف JS)"
+    },
+    {
+      "check": "html-refs",
+      "result": "PASS",
+      "detail": "كل المراجع المحلية موجودة (451 مرجع في 29 صفحة)"
+    },
+    {
+      "check": "secrets",
+      "result": "PASS",
+      "detail": "مفيش أسرار في الشجرة"
+    },
+    {
+      "check": "corrupt-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات تالفة"
+    },
+    {
+      "check": "forbidden-files",
+      "result": "PASS",
+      "detail": "مفيش ملفات ممنوعة"
+    },
+    {
+      "check": "sanity",
+      "result": "PASS",
+      "detail": "index.html 137183 بايت · 88 ملف"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "files": 88,
+    "approved_files": 87,
+    "missing_vs_approved": 0,
+    "html_files": 29,
+    "refs_checked": 451
+  },
+  "tree_hash": "23568a706c58b35a0a7dfda12d03244eaf266b97d4f30fc55ac0da29c677f86e",
+  "result": "PASS",
+  "finished_at": "2026-12-22T17:10:15Z"
+}

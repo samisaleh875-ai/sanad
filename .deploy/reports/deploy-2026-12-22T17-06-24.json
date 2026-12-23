@@ -1,0 +1,47 @@
+{
+  "project": "sanad",
+  "root": "/workspace/fix/sanad",
+  "started_at": "2026-12-22T17:06:24Z",
+  "steps": [
+    {
+      "name": "gate",
+      "at": "2026-12-22T17:06:26Z",
+      "code": 0,
+      "report": "/workspace/fix/sanad/.deploy/reports/gate-2026-12-22T17-06-24.json"
+    },
+    {
+      "name": "previous",
+      "at": "2026-12-22T17:06:26Z",
+      "deployment": "2e5e86a6"
+    },
+    {
+      "name": "deploy",
+      "at": "2026-12-22T17:06:35Z",
+      "deployment_id": "332d85ad-439f-4bcd-a52f-3a54aa8855c5",
+      "url": "https://332d85ad.sanad-c19.pages.dev",
+      "short_id": "332d85ad"
+    },
+    {
+      "name": "ready",
+      "at": "2026-12-22T17:06:35Z",
+      "ready": true,
+      "waited_s": 0
+    },
+    {
+      "name": "verify",
+      "at": "2026-12-22T17:06:45Z",
+      "code": 1,
+      "report": "/workspace/fix/sanad/.deploy/reports/verify-2026-12-22T17-06-24.json"
+    }
+  ],
+  "result": "ROLLED_BACK_STILL_FAILING",
+  "rollback": {
+    "to": "2e5e86a6",
+    "at": "2026-12-22T17:06:56Z",
+    "seconds_after_deploy": 11,
+    "verify_after": "fail",
+    "report": "/workspace/fix/sanad/.deploy/reports/verify-after-rollback-2026-12-22T17-06-24.json"
+  },
+  "finished_at": "2026-12-22T17:06:56Z",
+  "seconds": 32
+}

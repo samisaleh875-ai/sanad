@@ -675,7 +675,6 @@ var DLN=0;
 function paintDl(){var a=document.getElementById('sanadDlCount');if(a)a.textContent=DLN;var m=document.getElementById('sanadDlMeta');if(m&&!DLN)m.style.display='';}
 function stats(){
   try{
-    if(!document.getElementById('samiStatsClient')){var s=document.createElement('script');s.id='samiStatsClient';s.async=true;s.src='https://sami-stats.samisaleh875.workers.dev/c.js?site=sanad';(document.head||document.documentElement).appendChild(s);}
   }catch(e){}
   function pull(){fetch('https://sami-stats.samisaleh875.workers.dev/n?site=sanad',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok)return;window.__sanadStats=d;DLN=Number(d.dl||0)||0;DLN=Math.floor(DLN);paintDl();}).catch(function(){});}
   pull();

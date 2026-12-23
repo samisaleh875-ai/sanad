@@ -1,0 +1,44 @@
+{
+  "project": "sanad",
+  "root": "/workspace/fix/sanad",
+  "started_at": "2026-12-21T20:22:39Z",
+  "steps": [
+    {
+      "name": "gate",
+      "at": "2026-12-21T20:22:39Z",
+      "code": 0,
+      "report": "/workspace/fix/sanad/.deploy/reports/gate-2026-12-21T20-22-39.json"
+    },
+    {
+      "name": "previous",
+      "at": "2026-12-21T20:22:40Z",
+      "deployment": "a1c88f98"
+    },
+    {
+      "name": "deploy",
+      "at": "2026-12-21T20:22:49Z",
+      "deployment_id": "dd2bb03d-b0db-48c6-9df7-c07a124e0565",
+      "url": "https://dd2bb03d.sanad-c19.pages.dev",
+      "short_id": "dd2bb03d"
+    },
+    {
+      "name": "ready",
+      "at": "2026-12-21T20:22:51Z",
+      "ready": true,
+      "waited_s": 3
+    },
+    {
+      "name": "verify",
+      "at": "2026-12-21T20:23:05Z",
+      "code": 0,
+      "report": "/workspace/fix/sanad/.deploy/reports/verify-2026-12-21T20-22-39.json"
+    }
+  ],
+  "result": "DEPLOYED",
+  "deployment_id": "dd2bb03d-b0db-48c6-9df7-c07a124e0565",
+  "tree_hash": "060c1027336ce46578fab0ff9c179feaad5d7b71fe08ffea584af87446963885",
+  "files": 87,
+  "finished_at": "2026-12-21T20:23:05Z",
+  "seconds": 26,
+  "verify_seconds_after_deploy": 16
+}

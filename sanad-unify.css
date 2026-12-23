@@ -45,3 +45,10 @@ html .hero{padding-inline:14px}
 html .hdr .row{padding-inline:14px}
 html body .hero .btn.ghost{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.62)!important}
 html body .hero .btn.ghost:hover,html body .hero .btn.ghost:focus{border-color:#E3B047!important;color:#E3B047!important}
+
+/* إصلاح تباين (٢٢ ديسمبر) — لون النص فقط */
+div.sami-copy .legal a{color:#564d35}
+div.shead p{color:#645f72}
+
+/* عدّاد التحميل اتشال مع عدّاد sami-stats (٢٢ ديسمبر) — رقم ميت أسوأ من مفيش رقم */
+#sanadDlCount,#sanadDlMeta{display:none!important}
