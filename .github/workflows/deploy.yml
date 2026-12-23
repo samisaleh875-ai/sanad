@@ -54,26 +54,19 @@ jobs:
           pip install --quiet playwright
           python -m playwright install --with-deps chromium
 
-      - name: نشر نسخة فحص (preview) — الإنتاج ما بيتلمسش
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: تشغيل الشجرة محليًا بنفس توجيه Pages (بدون أي نشر)
         run: |
           set -euo pipefail
-          npx --yes wrangler@3 pages deploy out \
-            --project-name "$PROJECT" \
-            --branch "preflight-${GITHUB_SHA::8}" \
-            --commit-dirty=true 2>&1 | tee preview.log
-          echo "PREVIEW_URL=https://preflight-${GITHUB_SHA::8}.${PROJECT}.pages.dev" >> "$GITHUB_ENV"
+          (python3 .github/scripts/serve.py out 8080 >/tmp/serve.log 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then break; fi
+            sleep 1
+          done
 
       - name: فحص النسخة المرشّحة (صفر سحب · صفر أخطاء · صفر ٤xx)
         run: |
           set -euo pipefail
-          for i in $(seq 1 20); do
-            if curl -sf -o /dev/null "$PREVIEW_URL/"; then break; fi
-            sleep 3
-          done
-          python3 .github/scripts/preflight.py --base "$PREVIEW_URL" --pages "$PAGES" --widths "$WIDTHS"
+          python3 .github/scripts/preflight.py --base http://127.0.0.1:8080 --pages "$PAGES" --widths "$WIDTHS"
 
   deploy:
     needs: preflight
