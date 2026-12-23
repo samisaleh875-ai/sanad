@@ -173,6 +173,21 @@
       (document.body || document.documentElement).appendChild(bar);
     }
 
+    /* تيليجرام: زر في الهيدر لو الصفحة مرّرت data-tg */
+    var TGURL = (me && me.getAttribute('data-tg')) || '';
+    if (TGURL && !bar.querySelector('.sami-headbar-tg')) {
+      var tga = document.createElement('a');
+      tga.className = 'sami-headbar-tg';
+      tga.href = TGURL;
+      tga.target = '_blank';
+      tga.rel = 'noopener noreferrer';
+      var tgl = (document.documentElement.lang || 'ar').slice(0, 2) === 'en' ? 'Telegram' : 'تليجرام';
+      tga.setAttribute('aria-label', tgl);
+      tga.title = tgl;
+      tga.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block"><path fill="currentColor" d="' + 'M9.04 15.51l-.38 5.36c.54 0 .78-.23 1.06-.51l2.55-2.44 5.29 3.87c.97.54 1.66.26 1.92-.9l3.48-16.29c.31-1.44-.52-2-1.47-1.65L1.9 9.98c-1.4.55-1.38 1.33-.24 1.68l4.83 1.51L17.7 5.6c.53-.35 1.01-.16.61.19l-9.27 8.72z' + '"/></svg>';
+      bar.appendChild(tga);
+    }
+
     var menu = document.createElement('div');
     menu.className = 'sami-langmenu';
     if (BARPOS) {
