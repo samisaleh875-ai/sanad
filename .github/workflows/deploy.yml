@@ -1,8 +1,7 @@
 name: deploy-sanad
 # أي push على main → فحص أول، وبعدين نشر إنتاج على مشروع Cloudflare Pages: sanad
 on:
-  push:
-    branches: [main]
+  # ٢٤ ديسمبر: متوقف مؤقتًا — ممنوع أي طلب على كلاود فلير لحد ٢٥ ديسمبر ٠٠:٠٠ UTC
   workflow_dispatch:
 
 permissions:
