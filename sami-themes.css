@@ -133,3 +133,6 @@ html[data-jqt] .hero *{text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
 html[data-jqt="gold"] header,html[data-jqt="gold"] .site-header,html[data-jqt="gold"] .topbar,html[data-jqt="gold"] .navbar,html[data-jqt="gold"] #accessibility-slot,html[data-jqt="night"] header,html[data-jqt="night"] .site-header,html[data-jqt="night"] .topbar,html[data-jqt="night"] .navbar,html[data-jqt="night"] #accessibility-slot{color:#1b1408!important}
 html[data-jqt="gold"] header *,html[data-jqt="gold"] .site-header *,html[data-jqt="gold"] .topbar *,html[data-jqt="gold"] .navbar *,html[data-jqt="night"] header *,html[data-jqt="night"] .site-header *,html[data-jqt="night"] .topbar *,html[data-jqt="night"] .navbar *{color:#1b1408!important}
 html[data-jqt="gold"] header a,html[data-jqt="gold"] header button,html[data-jqt="gold"] .site-header a,html[data-jqt="night"] header a,html[data-jqt="night"] header button,html[data-jqt="night"] .site-header a{color:#1b1408!important}
+
+/* تباين: أزرار البرونز — النص الأبيض على #a8763f كان 3.99:1. الطرف الفاتح بقى #8a5a30 (5.86:1) والنهاية #73481f (7.85:1). البرونز نفسه في باقي الموقع ما اتغيرش. */
+html[data-jqt] .btn,html[data-jqt] .button,html[data-jqt] .b,html[data-jqt] button.primary,html[data-jqt] .cta{background:linear-gradient(180deg,#8a5a30,#73481f)}
