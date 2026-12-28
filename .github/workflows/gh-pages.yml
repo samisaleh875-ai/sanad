@@ -1,3 +1,4 @@
+
 name: gh-pages
 
 # نشر sanad على GitHub Pages تحت /sanad/ — إعادة كتابة المسارات المطلقة والـcanonical.
@@ -41,6 +42,8 @@ jobs:
               o = s
               if OLD:
                   s = s.replace(OLD, NEW)
+              # المسار القديم /rawafed/sanad يتحول للمسار الرسمي /sanad (canonical موحّد)
+              s = s.replace('https://samisaleh875-ai.github.io/rawafed/sanad', NEW)
               s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|sanad/)', r'\1="' + P + '/', s)
               s = re.sub(r'url\(/(?!/|sanad/)', 'url(' + P + '/', s)
               s = re.sub(r"(['\"`])/(?!/|sanad/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
