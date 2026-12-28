@@ -44,9 +44,9 @@ jobs:
                   s = s.replace(OLD, NEW)
               # المسار القديم /rawafed/sanad يتحول للمسار الرسمي /sanad (canonical موحّد)
               s = s.replace('https://samisaleh875-ai.github.io/rawafed/sanad', NEW)
-              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|sanad/)', r'\1="' + P + '/', s)
-              s = re.sub(r'url\(/(?!/|sanad/)', 'url(' + P + '/', s)
-              s = re.sub(r"(['\"`])/(?!/|sanad/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
+              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|sanad/|sami-apps/)', r'\1="' + P + '/', s)
+              s = re.sub(r'url\(/(?!/|sanad/|sami-apps/)', 'url(' + P + '/', s)
+              s = re.sub(r"(['\"`])/(?!/|sanad/|sami-apps/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('اتعدل:', n)
