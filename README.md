@@ -1,6 +1,6 @@
 # سند
 
-**الموقع الحيّ:** https://sanad-c19.pages.dev
+**الموقع الحيّ:** https://samisaleh875-ai.github.io/rawafed/sanad
 **الاستضافة:** Cloudflare Pages — اسم المشروع `sanad-c19`
 **المستودع ده هو المصدر:** أي تعديل على الموقع يبدأ من هنا، والنشر من هنا. مفيش تعديل مباشر على Cloudflare بعد كده.
 
@@ -12,7 +12,7 @@ npx wrangler pages deploy . --project-name sanad-c19 --branch main
 ```
 
 محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.
-اللينك `https://sanad-c19.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
+اللينك `https://samisaleh875-ai.github.io/rawafed/sanad` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
 
 **مفيش نشر تلقائي مع كل push.** النشر قرار بيتاخد بالأمر اللي فوق.
 
