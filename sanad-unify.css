@@ -55,4 +55,4 @@ div.shead p{color:#645f72}
 
 /* تباين ١ يناير ٢٠٢٧: أزرار الهيرو كانت #fffdf7 على تدرّج #c09a5f→#a9824c = ٢٫٨٠–٣٫١٣:١
    الهدف ≥ ٤٫٥ — النص بقى #241D14 (٦٫٣:١ على الفاتح · ٤٫٧:١ على الغامق) */
-.gbtns .btn,.gbtns a.btn{color:#241D14!important}
+html[data-rf] .gbtns .btn,html[data-rf] .gbtns a.btn,html body .gbtns .btn{color:#241D14!important}
