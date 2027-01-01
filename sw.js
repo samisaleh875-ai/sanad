@@ -1,6 +1,6 @@
 /* خدمة العمل دون اتصال — متجر سند */
 var CACHE = 'sanad-v15';
-var SHELL = ['/', '/offline', '/manifest.webmanifest', '/brand/sanad-v1/favicon.ico', '/brand/sanad-v1/apple-touch-icon.png', '/brand/sanad-v1/icon-192.png', '/brand/sanad-v1/icon-512.png', '/brand/sanad-v1/header.webp', '/brand/sanad-v1/header.css', '/brand/sanad-v1/og.jpg'];
+var SHELL = ['/', '/manifest.webmanifest', '/brand/sanad-v1/favicon.ico', '/brand/sanad-v1/apple-touch-icon.png', '/brand/sanad-v1/icon-192.png', '/brand/sanad-v1/icon-512.png', '/brand/sanad-v1/header.webp', '/brand/sanad-v1/header.css', '/brand/sanad-v1/og.jpg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
 });
@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
       caches.open(CACHE).then(function (c) { c.put('/', copy); });
       return r;
     }).catch(function () {
-      return caches.match('/').then(function (r) { return r || caches.match('/offline'); });
+      return caches.match('/');
     }));
     return;
   }
@@ -37,6 +37,6 @@ self.addEventListener('fetch', function (e) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return r;
-    }).catch(function () { return caches.match('/offline'); });
+    }).catch(function () { return caches.match('/'); });
   }));
 });
